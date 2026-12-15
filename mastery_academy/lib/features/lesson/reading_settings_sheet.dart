@@ -6,6 +6,7 @@ import '../../core/reading/reading_settings.dart';
 
 Future<void> showReadingSettings(BuildContext context) => showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       showDragHandle: true,
       builder: (_) => const _SettingsSheet(),
     );

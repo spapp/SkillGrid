@@ -9,7 +9,7 @@ import '../../core/models/catalog.dart';
 import '../../core/models/progress.dart';
 import '../../shared/widgets/course_tint.dart';
 
-/// Pick a course, then go to its flashcards or interview questions.
+/// Pick a course, then go to its flashcards, interview questions or a quick quiz.
 class PracticeScreen extends ConsumerWidget {
   const PracticeScreen({super.key});
 
@@ -23,7 +23,7 @@ class PracticeScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (c) {
-          final courses = c.courses.where((x) => x.isAvailable && x.questionCount > 0).toList();
+          final courses = c.courses.where((x) => x.isAvailable && (x.questionCount > 0 || x.quizCount > 0)).toList();
           final cards = courses.fold<int>(0, (a, x) => a + x.questionCount);
           return CustomScrollView(slivers: [
             SliverToBoxAdapter(
@@ -102,11 +102,16 @@ class _PracticeCard extends StatelessWidget {
           ),
         ]),
         const SizedBox(height: MasterySpace.md),
-        Row(children: [
-          Expanded(child: MasteryButton(label: 'Flashcards', icon: Icons.style_outlined, onPressed: () => context.push('/course/${course.id}/flashcards'))),
-          const SizedBox(width: MasterySpace.sm),
-          Expanded(child: MasteryButton(label: 'Questions', icon: Icons.quiz_outlined, variant: MasteryButtonVariant.secondary, onPressed: () => context.push('/course/${course.id}/questions'))),
-        ]),
+        if (course.questionCount > 0)
+          Row(children: [
+            Expanded(child: MasteryButton(label: 'Flashcards', icon: Icons.style_outlined, onPressed: () => context.push('/course/${course.id}/flashcards'))),
+            const SizedBox(width: MasterySpace.sm),
+            Expanded(child: MasteryButton(label: 'Questions', icon: Icons.quiz_outlined, variant: MasteryButtonVariant.secondary, onPressed: () => context.push('/course/${course.id}/questions'))),
+          ]),
+        if (course.quizCount > 0) ...[
+          if (course.questionCount > 0) const SizedBox(height: MasterySpace.sm),
+          MasteryButton(label: 'Quick quiz', icon: Icons.bolt_outlined, variant: MasteryButtonVariant.ghost, onPressed: () => context.push('/course/${course.id}/quiz')),
+        ],
       ]),
     );
   }

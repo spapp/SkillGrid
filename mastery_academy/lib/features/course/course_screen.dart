@@ -11,6 +11,7 @@ import '../../core/premium/premium.dart';
 import '../../shared/widgets/level_chips.dart';
 import '../../core/models/catalog.dart';
 import '../../core/models/course.dart';
+import '../../shared/format.dart';
 import '../../shared/widgets/course_tint.dart';
 
 class CourseScreen extends ConsumerWidget {
@@ -51,6 +52,7 @@ class CourseScreen extends ConsumerWidget {
                 child: LevelChips(counts: counts),
               ),
             ),
+            SliverToBoxAdapter(child: _Bookmarks(course: c)),
             if (modules.isEmpty)
               SliverToBoxAdapter(
                 child: Padding(
@@ -86,6 +88,8 @@ class _Header extends ConsumerWidget {
     final total = course.allLessons.length;
     final done = course.allLessons.where((l) => progress.isLessonDone(course.id, l.id)).length;
     final marked = progress.bookmarks(course.id).length;
+    final minutesLeft = course.allLessons.where((l) => !progress.isLessonDone(course.id, l.id)).fold<int>(0, (a, l) => a + l.minutes);
+    final hasQuiz = course.allLessons.any((l) => l.quiz.isNotEmpty);
     final pct = total == 0 ? 0.0 : done / total;
     final colors = summary == null ? null : [summary!.color, summary!.deepColor];
     return MasteryHero(
@@ -114,18 +118,56 @@ class _Header extends ConsumerWidget {
           ),
           const SizedBox(width: MasterySpace.md),
           Expanded(
-            child: Text('$done of $total lessons done${marked == 0 ? '' : '\n$marked bookmarked'}',
+            child: Text('$done of $total lessons · ${minutesLeft == 0 ? 'all done' : '${formatMinutes(minutesLeft)} left'}${marked == 0 ? '' : '\n$marked bookmarked'}',
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, height: 1.35)),
           ),
         ]),
-        if (course.questions.isNotEmpty) ...[
+        if (course.questions.isNotEmpty || hasQuiz) ...[
           const SizedBox(height: MasterySpace.lg),
           Row(children: [
-            Expanded(child: _HeroButton(icon: Icons.style_outlined, label: 'Flashcards', onTap: () => context.push('/course/${course.id}/flashcards'))),
-            const SizedBox(width: MasterySpace.sm),
-            Expanded(child: _HeroButton(icon: Icons.quiz_outlined, label: 'Questions', onTap: () => context.push('/course/${course.id}/questions'))),
+            for (final (i, (icon, label, path)) in [
+              if (course.questions.isNotEmpty) (Icons.style_outlined, 'Flashcards', 'flashcards'),
+              if (course.questions.isNotEmpty) (Icons.quiz_outlined, 'Questions', 'questions'),
+              if (hasQuiz) (Icons.bolt_outlined, 'Quiz', 'quiz'),
+            ].indexed) ...[
+              if (i > 0) const SizedBox(width: MasterySpace.sm),
+              Expanded(child: _HeroButton(icon: icon, label: label, onTap: () => context.push('/course/${course.id}/$path'))),
+            ],
           ]),
         ],
+      ]),
+    );
+  }
+}
+
+/// Bookmarked lessons, in course order, above the modules.
+class _Bookmarks extends ConsumerWidget {
+  const _Bookmarks({required this.course});
+
+  final Course course;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = MasteryTheme.of(context);
+    final marked = ref.watch(progressProvider).bookmarks(course.id).toSet();
+    final lessons = course.allLessons.where((l) => marked.contains(l.id)).toList();
+    if (lessons.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(MasterySpace.lg, MasterySpace.lg, MasterySpace.lg, 0),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Bookmarks', style: TextStyle(color: t.textPrimary, fontSize: 18, fontWeight: FontWeight.w800)),
+        const SizedBox(height: MasterySpace.sm),
+        MasteryCard(
+          child: Column(children: [
+            for (final l in lessons)
+              MasteryListRow(
+                title: l.title,
+                leading: Icon(Icons.bookmark, size: 20, color: t.accent),
+                trailing: MasteryTag(label: '${l.minutes} min', color: t.textSecondary),
+                onTap: () => context.push('/course/${course.id}/lesson/${l.id}'),
+              ),
+          ]),
+        ),
       ]),
     );
   }

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mastery_ui/mastery_ui.dart';
 
+import '../../shared/format.dart';
 import '../../app/app_info.dart';
 import '../../core/data/content_repository.dart';
 import '../../core/data/progress_store.dart';
@@ -48,12 +49,6 @@ IconData _groupIcon(String group) => switch (group) {
   'Tools & workflow' => Icons.account_tree_outlined,
   _ => Icons.menu_book_outlined,
 };
-
-String _duration(int minutes, {bool short = false}) {
-  final h = minutes ~/ 60, m = minutes % 60;
-  if (short) return h == 0 ? '${m}m' : (m == 0 ? '${h}h' : '${h}h ${m}m');
-  return h == 0 ? '$m min' : (m == 0 ? '$h h' : '$h h $m min');
-}
 
 String _greeting(DateTime now) => now.hour < 12 ? 'Good morning' : (now.hour < 17 ? 'Good afternoon' : 'Good evening');
 
@@ -647,7 +642,7 @@ class _GridCourseCard extends ConsumerWidget {
                 Icon(Icons.schedule_rounded, size: 13, color: t.textSecondary),
                 const SizedBox(width: 2),
                 Text(
-                  _duration(course.minutes, short: true),
+                  formatMinutes(course.minutes, short: true),
                   style: TextStyle(color: t.textSecondary, fontSize: 12, fontWeight: FontWeight.w600),
                 ),
               ],
@@ -703,7 +698,7 @@ class _CourseCard extends ConsumerWidget {
                     children: [
                       if (course.free && !ReleaseConfig.allCoursesFree) MasteryTag(label: 'Free', color: t.success),
                       MasteryTag(label: '$done of ${course.lessonCount} lessons', color: tint),
-                      MasteryTag(label: _duration(course.minutes), color: t.textSecondary),
+                      MasteryTag(label: formatMinutes(course.minutes), color: t.textSecondary),
                     ],
                   ),
                 ],

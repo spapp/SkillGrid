@@ -8,6 +8,7 @@ import '../../core/networking/account.dart';
 import '../../core/networking/api_client.dart';
 import '../../core/models/progress.dart';
 import '../../core/product/release_config.dart';
+import '../lesson/reading_settings_sheet.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
   const ProfileScreen({super.key});
@@ -62,6 +63,30 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       ),
     );
 
+    Future<void> confirmReset() async {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: const Text('Reset all progress?'),
+          content: const Text('Completed lessons, quiz results, known cards, bookmarks and reading positions are removed from this device. This cannot be undone.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog, false), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(dialog, true),
+              style: TextButton.styleFrom(foregroundColor: t.danger),
+              child: const Text('Reset'),
+            ),
+          ],
+        ),
+      );
+      if (ok != true) return;
+      final prefs = ref.read(sharedPreferencesProvider);
+      for (final key in prefs.getKeys().where((k) => k.startsWith('reading.position.')).toList()) {
+        await prefs.remove(key);
+      }
+      ref.read(progressProvider.notifier).resetAll();
+    }
+
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: ListView(
@@ -75,6 +100,25 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 _Stat(
                   '${progress.records.values.where((r) => r.kind == ProgressKind.card && r.done).length}',
                   'cards known',
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: MasterySpace.lg),
+          MasteryCard(
+            child: Column(
+              children: [
+                MasteryListRow(
+                  title: 'Reading settings',
+                  subtitle: 'Text size, line spacing, width and theme',
+                  leading: Icon(Icons.text_fields, color: t.accent),
+                  trailing: Icon(Icons.chevron_right, color: t.textSecondary),
+                  onTap: () => showReadingSettings(context),
+                ),
+                MasteryListRow(
+                  title: 'Reset all progress',
+                  leading: Icon(Icons.restart_alt, color: t.danger),
+                  onTap: confirmReset,
                 ),
               ],
             ),

@@ -11,6 +11,7 @@ class AppShell extends StatelessWidget {
     (Icons.menu_book_outlined, Icons.menu_book, 'Learn'),
     (Icons.checklist_outlined, Icons.checklist, 'Practice'),
     (Icons.search, Icons.search, 'Search'),
+    (Icons.person_outline, Icons.person, 'Profile'),
   ];
 
   @override

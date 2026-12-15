@@ -9,6 +9,8 @@ import '../features/practice/flashcards_screen.dart';
 import '../features/premium/paywall_screen.dart';
 import '../features/practice/practice_screen.dart';
 import '../features/practice/questions_screen.dart';
+import '../features/profile/profile_screen.dart';
+import '../features/practice/quick_quiz_screen.dart';
 import '../features/search/search_screen.dart';
 import 'splash_screen.dart';
 import 'shell.dart';
@@ -47,11 +49,13 @@ final router = GoRouter(
         StatefulShellBranch(routes: [GoRoute(path: '/', pageBuilder: (_, s) => _fade(s, const LearnScreen()))]),
         StatefulShellBranch(routes: [GoRoute(path: '/practice', builder: (_, _) => const PracticeScreen())]),
         StatefulShellBranch(routes: [GoRoute(path: '/search', builder: (_, _) => const SearchScreen())]),
+        StatefulShellBranch(routes: [GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen())]),
       ],
     ),
     GoRoute(path: '/premium', pageBuilder: (_, s) => _fade(s, const PaywallScreen())),
     GoRoute(path: '/course/:id', pageBuilder: (_, s) => _fade(s, CourseScreen(courseId: s.pathParameters['id']!))),
     GoRoute(path: '/course/:id/questions', pageBuilder: (_, s) => _fade(s, QuestionsScreen(courseId: s.pathParameters['id']!))),
+    GoRoute(path: '/course/:id/quiz', pageBuilder: (_, s) => _fade(s, QuickQuizScreen(courseId: s.pathParameters['id']!))),
     GoRoute(path: '/course/:id/flashcards', pageBuilder: (_, s) => _fade(s, FlashcardsScreen(courseId: s.pathParameters['id']!))),
     GoRoute(
       path: '/course/:id/lesson/:lessonId',
