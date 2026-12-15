@@ -1,0 +1,14 @@
+{
+  "id": "basics",
+  "title": "Programming Basics",
+  "subtitle": "Logic, flowcharts, pseudocode and small programs — for school and first-year college",
+  "icon": "function",
+  "tint": "#2B8A3E",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "Programming basics",
+  "idPrefix": "pb",
+  "questionIdPrefix": "pb",
+  "order": 1
+}

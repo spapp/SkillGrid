@@ -1,0 +1,15 @@
+{
+  "id": "cs-networks",
+  "title": "Computer Networks",
+  "subtitle": "Layers, IP, TCP, HTTP and routing — viva-ready with Indian campus examples",
+  "icon": "network",
+  "tint": "#00897B",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "Computer Networks",
+  "idPrefix": "nw",
+  "questionIdPrefix": "nw",
+  "defaultCodeLang": "text",
+  "order": 11
+}

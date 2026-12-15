@@ -1,0 +1,16 @@
+{
+  "id": "jenkins",
+  "title": "Jenkins & CI/CD",
+  "subtitle": "Continuous integration, pipelines, agents and Jenkinsfile — gen2 intern depth after git and Jira",
+  "icon": "gearshape.2",
+  "tint": "#D33833",
+  "group": "Tools & workflow",
+  "free": true,
+  "version": "gen2",
+  "questionTopic": "Jenkins",
+  "idPrefix": "jk",
+  "questionIdPrefix": "jk",
+  "defaultCodeLang": "bash",
+  "after": "jira-atlassian",
+  "order": 17
+}

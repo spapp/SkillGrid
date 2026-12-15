@@ -1,0 +1,16 @@
+{
+  "id": "git",
+  "title": "Git & GitHub",
+  "subtitle": "Version control from first commit to branches, merges, pull requests and team workflow \u2014 gen2 intern depth",
+  "icon": "arrow.triangle.pull",
+  "tint": "#F05033",
+  "group": "Tools & workflow",
+  "free": true,
+  "version": "gen2",
+  "questionTopic": "Git",
+  "idPrefix": "gt",
+  "questionIdPrefix": "gt",
+  "defaultCodeLang": "bash",
+  "after": "cloud-computing",
+  "order": 15
+}

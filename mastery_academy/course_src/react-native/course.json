@@ -1,0 +1,15 @@
+{
+  "id": "react-native",
+  "title": "React Native",
+  "subtitle": "JavaScript, components, hooks, navigation, polish and release — aligned with the Flutter track",
+  "icon": "atom",
+  "tint": "#61DAFB",
+  "group": "Mobile",
+  "free": false,
+  "version": "gen3",
+  "questionTopic": "React Native",
+  "idPrefix": "rn",
+  "questionIdPrefix": "rn",
+  "defaultCodeLang": "javascript",
+  "after": "flutter"
+}

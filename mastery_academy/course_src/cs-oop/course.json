@@ -1,0 +1,15 @@
+{
+  "id": "cs-oop",
+  "title": "OOP Concepts",
+  "subtitle": "Classes, inheritance, polymorphism and design basics — language-neutral for exams and interviews",
+  "icon": "square.stack.3d.up",
+  "tint": "#EF6C00",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "OOP",
+  "idPrefix": "oop",
+  "questionIdPrefix": "oop",
+  "defaultCodeLang": "text",
+  "order": 12
+}

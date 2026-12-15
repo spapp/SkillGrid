@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillGrid Launch Plan</title>
+<meta name="claude:search" content="A launch, earning and free-marketing plan for a student coding app called SkillGrid. It opens with a five-week launch grid of workstreams lit week by week, then low student prices, store rules, ready-to-copy store listing text, a zero-budget social media plan and target numbers. Reads like a product launch brief or go-to-market plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a launch brief the owner reads and edits, calm and dense
+   IDEA the app's own grid logo: tiles that light up as skills grow, used as the launch calendar
+   PICTURE five-week launch grid, workstreams as rows, weeks as columns, lit cells joined into ribbons, amber launch week
+   COLOUR SkillGrid indigo field, white ground, amber accent for the one thing that matters
+   TYPE Manrope 800 titles + Manrope text
+   LAYOUT indigo band with title, ask and key figures, grid beneath full width; then sections; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1126);--ink:light-dark(#14162b,#eceeff);--mute:light-dark(#555a78,#a9adcf);--line:light-dark(#e3e5f2,#262a4d);--card:light-dark(#f5f6fc,#171a36);--ind:#3B4CCA;--amb:#FFC857;--on:light-dark(#3B4CCA,#7d8cff);--off:light-dark(#eceefa,#1d2142)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--ind);color:#fff}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:800}
+.ask{font-size:18px;max-width:62ch;margin:0 0 26px;color:#e4e7ff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:28px}
+.kpi{background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:clamp(22px,3vw,30px);font-weight:800;white-space:nowrap}
+.kpi span{font-size:14px;color:#d5d9ff}
+.kpi.hot{background:var(--amb);color:#1f1a05}
+.kpi.hot span{color:#3d3410}
+.grid{background:#fff;color:#14162b;border-radius:18px;padding:18px;overflow-x:auto}
+.gtab{display:grid;grid-template-columns:minmax(9em,1.3fr) repeat(5,minmax(52px,1fr));gap:6px;min-width:520px}
+.gtab .h{font-size:13px;font-weight:700;color:#555a78;text-align:center}
+.gtab .h.l{text-align:left}
+.gtab .rl{font-size:14px;font-weight:700;align-self:center}
+.cell{height:40px;border-radius:9px;background:#eceefa;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.cell.on{background:#3B4CCA}
+.cell.go{background:#FFC857;color:#1f1a05}
+.gnote{font-size:13px;color:#555a78;margin:12px 2px 0}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--on);text-decoration:none;font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--off)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.01em;margin:0 0 6px;font-weight:800}
+.lede{color:var(--mute);margin:0 0 20px;max-width:70ch}
+section+section{border-top:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.tier h3{margin:0 0 4px;font-size:18px}
+.price{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;white-space:nowrap}
+.price small{font-size:15px;font-weight:600;color:var(--mute)}
+.tier.pro{border:2px solid var(--on)}
+.tier p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.flag{display:inline-block;background:var(--amb);color:#1f1a05;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;margin-bottom:8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:22px}
+.blk{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.blk h3{margin:0 0 6px;font-size:16px}
+ol,ul{padding-left:1.2em;margin:8px 0}
+li{margin:4px 0}
+.copy{display:grid;gap:10px}
+.cp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.cp div span{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.cp code{font:15px/1.4 Manrope,sans-serif;overflow-wrap:anywhere}
+button{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--on);background:transparent;color:var(--on);cursor:pointer}
+button:focus-visible,nav a:focus-visible{outline:3px solid var(--amb);outline-offset:2px}
+.meter{display:grid;grid-template-columns:minmax(9em,14em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.bar{height:12px;border-radius:6px;background:var(--off);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--on)}
+.meter b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{border-left:4px solid var(--amb);padding:4px 0 4px 14px;margin:0 0 18px}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){
+table{font-size:13px}
+th,td{padding:6px 4px}
+.stack thead{display:none}
+.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}
+.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-weight:700}
+.stack td.n{text-align:start}
+.meter{grid-template-columns:minmax(0,1fr) auto}
+.meter .bar{grid-column:1/-1;grid-row:2}
+}
+@media(prefers-reduced-motion:no-preference){.cell.on,.cell.go{animation:lit .5s ease-out both}@keyframes lit{from{opacity:0;transform:scale(.85)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>SkillGrid: release, earning and growth plan</h1>
+<p class="ask">Launch on both stores in five weeks with no spend beyond the two store fees. Keep prices student-friendly, grow through a free school and college track, and market with free content made from the lessons.</p>
+<div class="kpis">
+<div class="kpi"><b>25 USD</b><span>Google Play, once</span></div>
+<div class="kpi"><b>99 USD</b><span>Apple, per year</span></div>
+<div class="kpi hot"><b>₹49 / ₹299</b><span>Pro per month / per year</span></div>
+<div class="kpi"><b>5 weeks</b><span>to launch</span></div>
+</div>
+<div class="grid" aria-label="Five-week launch grid">
+<div class="gtab" id="gtab"></div>
+<p class="gnote">Lit tiles: work running that week. Amber: launch week. The Play closed test must run 14 days with 12 or more testers.</p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#first">Do first</a><a href="#costs">Costs</a><a href="#earn">Prices</a><a href="#weeks">Week by week</a><a href="#stores">Store rules</a><a href="#listing">Listing text</a><a href="#marketing">Marketing</a><a href="#features">Features</a><a href="#numbers">Numbers</a><a href="#decide">Decisions</a>
+</nav>
+
+<main>
+<section class="band" id="first"><div class="wrap">
+<h2>Clear five things before spending anything</h2>
+<p class="lede">These protect you, the app and its young users.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Why it matters</th></tr></thead><tbody id="first-t"></tbody></table></div>
+</div></section>
+
+<section class="band" id="costs"><div class="wrap">
+<h2>Only the store fees cost money</h2>
+<p class="lede">Every other tool starts on a free plan.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Cost</th><th>When</th></tr></thead><tbody id="costs-t"></tbody></table></div>
+<p class="lede" style="margin-top:14px">Store commission on subscriptions for small developers: 15% (enrol in Apple's Small Business Program once).</p>
+</div></section>
+
+<section class="band" id="earn"><div class="wrap">
+<h2>Low prices students can pay, free where it grows the app</h2>
+<p class="lede">Starting points, lowered for students. Change them in the store consoles without a new app build, and test after launch.</p>
+<div class="tiers" id="tiers"></div>
+<p class="lede" style="margin-top:16px">No ads: an app used by minors gets stricter ad rules, and ads look cheap next to a paid plan. A healthy result for learning apps is 2 to 5% of active users on Pro.</p>
+</div></section>
+
+<section class="band" id="weeks"><div class="wrap">
+<h2>Store-ready by week 2, live in week 5</h2>
+<p class="lede">The Google Play closed test is the longest step, so the Play account comes first.</p>
+<div class="two" id="weeks-b"></div>
+</div></section>
+
+<section class="band" id="stores"><div class="wrap">
+<h2>What each store asks for</h2>
+<p class="lede">Missing any of these gets a submission rejected.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Google Play</th><th>App Store</th></tr></thead><tbody id="stores-t"></tbody></table></div>
+</div></section>
+
+<section class="band" id="listing"><div class="wrap">
+<h2>Store listing text, ready to paste</h2>
+<p class="lede">Store search is the biggest free channel. Every text below fits its limit.</p>
+<div class="copy" id="copy"></div>
+<div class="two" style="margin-top:18px">
+<div class="blk"><h3>Screenshot captions (6 to 8)</h3><ul id="shots"></ul></div>
+<div class="blk"><h3>Keep improving</h3><ul><li>Play reads the full description for search: repeat key words naturally 3 to 5 times. Apple uses the keyword field instead.</li><li>Change screenshots and keywords every 4 to 6 weeks and compare installs.</li><li>Check the grid icon next to other education apps on a phone screen.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="marketing"><div class="wrap">
+<h2>One lesson becomes five free posts</h2>
+<p class="lede">The lessons already hold diagrams, code and interview answers, so content never runs out.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Channel</th><th>What to post</th><th>How often</th></tr></thead><tbody id="mk-t"></tbody></table></div>
+<div class="two" style="margin-top:18px">
+<div class="blk"><h3>Growth loops inside the app</h3><ul><li>Share card after a finished course or a 7-day streak, with the store link.</li><li>Invite a friend: both get 7 days of Pro through store offer codes.</li><li>Certificate as a PDF made on the phone, ready for LinkedIn.</li></ul></div>
+<div class="blk"><h3>Launch week</h3><ul><li>Launch Tuesday or Wednesday so the first 72 hours fall on working days.</li><li>All testers, college groups, LinkedIn, Reels and newsletter issue 1 on the same day.</li><li>Ask happy testers for a review on day one.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="features"><div class="wrap">
+<h2>Make it attractive without running costs</h2>
+<p class="lede">Everything marked free runs on the phone or on free hosting.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Feature</th><th>Cost</th><th>How</th></tr></thead><tbody id="ft-t"></tbody></table></div>
+</div></section>
+
+<section class="band" id="numbers"><div class="wrap">
+<h2>Targets to watch after launch</h2>
+<p class="lede">Measured with Firebase Analytics, free. Top charts follow a burst of installs, ratings and people who come back; no plan can promise a place.</p>
+<div id="meters"></div>
+</div></section>
+
+<section class="band" id="decide"><div class="wrap">
+<h2>Four decisions are yours</h2>
+<ol id="dec"></ol>
+<footer><p>Written 10 Dec 2026. Prices are starting points, not tested. Store rules checked as known at that date; read each console's current rules when you submit.</p></footer>
+</div></section>
+</main>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fill=(id,html)=>{document.getElementById(id).innerHTML=html};
+const rows=(id,data)=>fill(id,data.map(r=>'<tr>'+r.map((c,i)=>`<td${typeof c==='object'?' class="n"':''}>${esc(typeof c==='object'?c.v:c)}</td>`).join('')+'</tr>').join(''));
+
+const streams=[['Store accounts',[1,1,0,0,0]],['Website and privacy policy',[1,0,0,0,0]],['Billing and analytics',[1,1,0,0,0]],['Closed testing',[0,0,1,1,0]],['Store listing',[0,1,1,1,0]],['Launch',[0,0,0,0,2]],['Content and marketing',[0,1,1,1,2]]];
+let g='<div class="h l">Workstream</div>'+[1,2,3,4,5].map(w=>`<div class="h">Week ${w}</div>`).join('');
+streams.forEach(([name,cells],r)=>{g+=`<div class="rl">${esc(name)}</div>`+cells.map((c,i)=>`<div class="cell ${c===2?'go':c?'on':''}" style="animation-delay:${(r*5+i)*30}ms">${c===2?'Go':''}</div>`).join('')});
+fill('gtab',g);
+
+rows('first-t',[
+['Check your employment contract','Look for side-business and IP rules before publishing or earning'],
+['Your own Apple account','The iPhone build signs with your employer\'s team today; a store app must be under your account'],
+['Trademark check for "SkillGrid"','Other products use the name; search the Indian trademark registry, classes 9 and 41'],
+['Store builds with UNLOCK_ALL=false','Otherwise every lesson ships free'],
+['Children\'s data (DPDP Act)','Students under 18 need a parent\'s consent for personal data: version 1 has no sign-in and keeps progress on the phone']]);
+
+rows('costs-t',[
+['Google Play developer account',{v:'25 USD once'},'Week 1'],
+['Apple Developer Program',{v:'99 USD a year'},'Week 2'],
+['Website, privacy policy, terms (GitHub Pages)',{v:'0'},'Week 1'],
+['Billing (RevenueCat free plan)',{v:'0 to start'},'Week 1 to 2'],
+['Crash reports and analytics (Firebase)',{v:'0'},'Week 2'],
+['Newsletter (Substack free)',{v:'0'},'Launch week'],
+['Screenshots (Figma free)',{v:'0'},'Week 2 to 3']]);
+
+fill('tiers',[
+['Free for everyone','₹0','',"First 3 lessons of every course, 10 flashcards each, quizzes in free lessons."],
+['Free school and college track','₹0','',"C, C++, HTML, CSS, Bootstrap, PHP, .NET and CS basics. This brings people in; it does not earn."],
+['SkillGrid Pro, monthly','₹49','/ month',"Every lesson, all flashcards and interview answers, offline packs, certificates."],
+['SkillGrid Pro, yearly','₹299','/ year',"About ₹25 a month, shown as the best value, with a 7-day free trial."],
+['Lifetime, later','₹699','once',"Only after 3 months of sales data."]
+].map(([t,p,u,d],i)=>`<div class="tier${i===3?' pro':''}">${i===3?'<span class="flag">Best value</span>':''}<h3>${esc(t)}</h3><div class="price">${esc(p)} <small>${esc(u)}</small></div><p>${esc(d)}</p></div>`).join(''));
+
+fill('weeks-b',[
+['Weeks 1 and 2: store-ready',['Create the Google Play account now and recruit 15 to 20 testers.','Landing page, privacy policy, terms and support email on GitHub Pages.','Real billing through RevenueCat; remove the test-only paywall button.','Firebase Crashlytics and Analytics, with no personal data.','Daily reminder and an in-app review prompt after a good quiz.','Android upload keystore, backed up twice, never in the repo.']],
+['Weeks 3 and 4: closed testing',['Play closed test for 14 days; TestFlight for iPhone testers.','Fix crashes and see where people stop.','Finish the listing text and screenshots.']],
+['Week 5: launch',['Submit to both stores in the same week.','Push everything on launch day.','Aim for a burst of installs and ratings of 4.5+ in the first 7 days.']],
+['Weeks 6 to 12: grow',['A new free course every 2 weeks: C, then HTML and CSS, then C++.','Weekly newsletter, 3 short videos a week, 1 article a week.','One engagement feature every 2 weeks.']]
+].map(([h,l])=>`<div class="blk"><h3>${esc(h)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join(''));
+
+rows('stores-t',[
+['Privacy policy link','Required','Required'],
+['Data and privacy answers','Data safety form','App Privacy answers'],
+['Age rating','IARC questionnaire','Age rating questionnaire'],
+['Account deletion','Required if accounts exist','Required if accounts exist, inside the app'],
+['Screenshots','Phone, at least 2; tablets recommended','6.9-inch iPhone; iPad if supported'],
+['Feature graphic','1024 x 500','Not used'],
+['Subscriptions','Play Billing','In-App Purchase with a Restore purchases button and terms and privacy links on the paywall'],
+['Testing before release','Closed test: 12 testers, 14 days (new personal accounts)','TestFlight, optional']]);
+
+const copies=[['App name (30 max)','SkillGrid: Learn Coding'],['iOS subtitle (30 max)','Coding, DSA, AI & Interviews'],['Play short description (80 max)','Learn coding step by step: DSA, Python, Java, Flutter, AI and interview prep.'],['iOS keywords (100 max)','python,java,c++,dsa,flutter,sql,interview,placement,html,css,ai,programming,college,swift,android']];
+fill('copy',copies.map(([l,t],i)=>`<div class="cp"><div><span>${esc(l)}: ${t.length} characters</span><code>${esc(t)}</code></div><button type="button" id="cp${i}" data-i="${i}">Copy</button></div>`).join(''));
+document.getElementById('copy').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(copies[b.dataset.i][1]);b.textContent='Copied'}catch(_){b.textContent='Select and copy'}setTimeout(()=>{b.textContent='Copy'},1800)});
+fill('shots',['27 lessons, beginner to advanced','Step-through diagrams','Interview questions with model answers','Learn offline','Free C, C++ and HTML for students','Keep your streak going'].map(x=>`<li>${esc(x)}</li>`).join(''));
+
+rows('mk-t',[
+['Instagram Reels and YouTube Shorts','30 to 45 seconds: one interview question, spot the bug, a diagram walk-through',{v:'3 a week'}],
+['LinkedIn','Lessons learned, interview tips, building SkillGrid in public',{v:'2 a week'}],
+['Articles on Medium, Dev.to, Hashnode','Long reads from the news corner, each linking to the app',{v:'1 a week'}],
+['Newsletter (Substack)','SkillGrid Weekly: one concept, one question, one tip, what is new',{v:'Weekly'}],
+['WhatsApp channel and Telegram group','Question of the day',{v:'Daily'}],
+['Reddit and Quora','Honest answers in student and developer groups; link only when it helps',{v:'When relevant'}],
+['Colleges','Campus ambassadors: a year of Pro for 50 installs; coding clubs and placement cells',{v:'Ongoing'}],
+['Product Hunt, Indie Hackers','One launch post each',{v:'Launch week'}]]);
+
+rows('ft-t',[
+['Daily streak and reminder','Free','Local notifications, no server'],
+['Question of the day','Free','Picked from the bundled questions'],
+['Certificates','Free','PDF made on the phone'],
+['News corner (Medium-style articles)','Free','Markdown in a GitHub repo, served as JSON from GitHub Pages, cached in the app; cross-posted to Medium'],
+['Newsletter sign-up','Free','A link to the Substack page; no email collected inside the app from minors'],
+['Mock interview and AI tutor','Paid API','Later, Pro only, with a daily cap'],
+['Leaderboards and friends','Needs a server','Later; the current free database expires around 18 Dec 2026']]);
+
+fill('meters',[['Day-1 retention',35,'35%+'],['Day-7 retention',15,'15%+'],['Day-30 retention',7,'7%+'],['Trial to paid',40,'30 to 50%'],['Paywall to trial start',8,'5 to 10%'],['Store rating',90,'4.5+ of 5'],['Crash-free users',99.5,'99.5%+']].map(([l,v,t])=>`<div class="meter"><span>${esc(l)}</span><div class="bar"><i style="width:${v}%"></i></div><b>${esc(t)}</b></div>`).join(''));
+
+fill('dec',['Prices: ₹49 a month, ₹299 a year and ₹699 lifetime are starting points.','School first or college first for the free track.','Sign-in in version 1 or not (recommended: not).','The final name, after the trademark check.'].map(x=>`<li>${esc(x)}</li>`).join(''));
+}
+</script>
+</body>
+</html>

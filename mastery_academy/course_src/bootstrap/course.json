@@ -1,0 +1,14 @@
+{
+  "id": "bootstrap",
+  "title": "Bootstrap",
+  "subtitle": "Build responsive college pages fast with Bootstrap 5 grid, components and utilities",
+  "icon": "square.grid.2x2",
+  "tint": "#7952B3",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "Bootstrap",
+  "idPrefix": "bs",
+  "questionIdPrefix": "bs",
+  "order": 6
+}

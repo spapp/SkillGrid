@@ -1,0 +1,14 @@
+{
+  "id": "css",
+  "title": "CSS",
+  "subtitle": "Colour, layout, flexbox, grid and responsive pages that pair with your HTML",
+  "icon": "paintbrush",
+  "tint": "#264DE4",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "CSS",
+  "idPrefix": "css",
+  "questionIdPrefix": "css",
+  "order": 4
+}

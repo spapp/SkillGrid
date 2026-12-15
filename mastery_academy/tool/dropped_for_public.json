@@ -1,0 +1,80 @@
+{
+ "swiftui": {
+  "lessons": [
+   "m07-2",
+   "m09-2",
+   "m09-5",
+   "m11-1",
+   "m16-1",
+   "m16-2",
+   "m16-3",
+   "m16-4",
+   "m17-4",
+   "m17-5",
+   "m18-1",
+   "m18-4",
+   "m19-5",
+   "m19-8",
+   "plan-weeks",
+   "proj-p6"
+  ],
+  "questions": 0
+ },
+ "flutter": {
+  "lessons": [
+   "flutter-dart",
+   "flutter-widget",
+   "flutter-context",
+   "flutter-lists",
+   "flutter-forms",
+   "flutter-folders",
+   "flutter-shared",
+   "flutter-nav",
+   "flutter-selective",
+   "flutter-harmonix",
+   "flutter-lumen",
+   "flutter-sdtheme",
+   "flutter-sdui",
+   "flutter-flags",
+   "flutter-errors",
+   "flutter-anim",
+   "flutter-strings",
+   "flutter-perf",
+   "flutter-triage",
+   "flutter-path",
+   "flutter-mo-curves",
+   "flutter-mo-motion",
+   "flutter-mo-ot",
+   "flutter-mo-fab",
+   "flutter-mo-lottie",
+   "flutter-mo-ltext",
+   "flutter-mo-rive",
+   "flutter-mo-rive-code",
+   "flutter-mo-spring",
+   "flutter-mo-choose",
+   "flutter-iq-dart",
+   "flutter-iq-design",
+   "flutter-iq-errors",
+   "flutter-iq-scenario",
+   "flutter-pg-spring",
+   "flutter-pg-ot",
+   "flutter-pg-rive",
+   "flutter-pg-token"
+  ],
+  "questions": 0
+ },
+ "claude-mastery": {
+  "lessons": [
+   "learn-claude-by-fixing-your-real-issues-your-open-issues-are-the-practice-set",
+   "the-eight-skills-writing-a-brief",
+   "the-eight-skills-claude-md-and-memory"
+  ],
+  "questions": 0
+ },
+ "ai-tools": {
+  "lessons": [
+   "flow-figma-flow"
+  ],
+  "questions": 0
+ }
+}

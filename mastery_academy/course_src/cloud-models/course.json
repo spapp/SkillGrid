@@ -1,0 +1,15 @@
+{
+  "id": "cloud-models",
+  "title": "Cloud & SaaS models",
+  "subtitle": "IaaS, PaaS and SaaS — what runs where, real examples, exams and interviews",
+  "icon": "cloud",
+  "tint": "#0D47A1",
+  "group": "Cloud & product",
+  "free": true,
+  "version": "gen2",
+  "questionTopic": "Cloud computing",
+  "idPrefix": "cm",
+  "questionIdPrefix": "cm",
+  "defaultCodeLang": "bash",
+  "order": 13
+}

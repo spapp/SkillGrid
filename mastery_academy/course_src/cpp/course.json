@@ -1,0 +1,14 @@
+{
+  "id": "cpp",
+  "title": "C++ with STL",
+  "subtitle": "C++ from iostream to classes, STL containers and algorithms — placement and lab style",
+  "icon": "chevron.left.forwardslash.chevron.right",
+  "tint": "#00599C",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "C++",
+  "idPrefix": "cpp",
+  "questionIdPrefix": "cpp",
+  "order": 5
+}

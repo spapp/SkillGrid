@@ -1,0 +1,14 @@
+{
+  "id": "dotnet",
+  "title": "C# and .NET",
+  "subtitle": "C# fundamentals, LINQ, and ASP.NET Core APIs — for campus and service-company stacks",
+  "icon": "desktopcomputer",
+  "tint": "#512BD4",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "C# and .NET",
+  "idPrefix": "dn",
+  "questionIdPrefix": "dn",
+  "order": 8
+}

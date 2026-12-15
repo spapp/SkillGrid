@@ -1,0 +1,14 @@
+{
+  "id": "html",
+  "title": "HTML",
+  "subtitle": "Structure web pages with tags, forms, tables and accessible semantic HTML",
+  "icon": "doc.richtext",
+  "tint": "#E44D26",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "HTML",
+  "idPrefix": "html",
+  "questionIdPrefix": "html",
+  "order": 3
+}

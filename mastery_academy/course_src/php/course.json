@@ -1,0 +1,14 @@
+{
+  "id": "php",
+  "title": "PHP with MySQL",
+  "subtitle": "Server-side PHP, forms, sessions and database apps — XAMPP friendly, PDO-safe",
+  "icon": "server.rack",
+  "tint": "#777BB4",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "PHP",
+  "idPrefix": "php",
+  "questionIdPrefix": "php",
+  "order": 7
+}

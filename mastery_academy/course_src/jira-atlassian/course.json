@@ -1,0 +1,16 @@
+{
+  "id": "jira-atlassian",
+  "title": "Jira & Atlassian teamwork",
+  "subtitle": "Issues, Scrum boards, sprints, workflows, Confluence and how product teams ship \u2014 gen2 intern depth",
+  "icon": "checklist",
+  "tint": "#0052CC",
+  "group": "Tools & workflow",
+  "free": true,
+  "version": "gen2",
+  "questionTopic": "Jira",
+  "idPrefix": "ja",
+  "questionIdPrefix": "ja",
+  "defaultCodeLang": "bash",
+  "after": "git",
+  "order": 16
+}

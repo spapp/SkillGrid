@@ -1,0 +1,153 @@
+<title>Mastery Academy in Flutter: build guide</title>
+<meta charset="utf-8">
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--ink:#16181d;--mute:#5b6270;--line:#e2e3e6;--acc:#3b4cca;--acc2:#7b3fe4;--ok:#2f7a4f;--warn:#b7791f;--bad:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#1a1d24;--ink:#f6f6f3;--mute:#a3a9b6;--line:#2a2e38;--acc:#8e9bff;--acc2:#b58cff;--ok:#6bc495;--warn:#f2b84b;--bad:#ff8a7a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+.hero{background:linear-gradient(135deg,#3b4cca,#7b3fe4);color:#fff;padding:44px 22px 56px;border-radius:0 0 32px 32px}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}.hero .wrap{padding:0}
+h1{font-size:34px;line-height:1.1;margin:8px 0 12px;letter-spacing:-.5px}h2{font-size:24px;margin:40px 0 12px;letter-spacing:-.3px}h3{font-size:17px;margin:22px 0 6px}
+.sub{opacity:.85;max-width:620px}.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{background:rgba(255,255,255,.18);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+table{width:100%;border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:rgba(120,120,200,.1)}
+code{font:13px ui-monospace,Menlo,monospace;background:rgba(120,120,140,.16);padding:1px 6px;border-radius:6px}
+pre{background:rgba(120,120,140,.14);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,monospace}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}.ok{background:rgba(47,122,79,.16);color:var(--ok)}.warn{background:rgba(183,121,31,.16);color:var(--warn)}.bad{background:rgba(192,57,43,.16);color:var(--bad)}.todo{background:rgba(120,120,140,.18);color:var(--mute)}
+.note{border-left:4px solid var(--acc);background:rgba(59,76,202,.08);padding:10px 14px;border-radius:0 12px 12px 0;margin:12px 0}
+ol,ul{padding-left:22px}li{margin:4px 0}.mute{color:var(--mute)}
+</style>
+<div class="hero"><div class="wrap">
+<div style="font-weight:700;letter-spacing:1.2px;opacity:.8;font-size:13px">MASTERY ACADEMY · FLUTTER</div>
+<h1>One app for iOS, Android and the web, built as a Flutter course</h1>
+<div class="sub">The SwiftUI Mastery Academy rebuilt in Flutter: 24 courses, 1,425 lessons, offline reading, practice, search, diagrams and sync. Written so you can learn Flutter from beginner to advanced by reading how each part was built, and so another AI can pick the work up.</div>
+<div class="pills"><span class="pill">Flutter 3.47</span><span class="pill">Riverpod</span><span class="pill">go_router</span><span class="pill">own design library</span><span class="pill">com.satya.MasteryAcademy</span></div>
+</div></div>
+
+<div class="wrap">
+<h2>1. Where things stand</h2>
+<div class="card"><table>
+<tr><th>Area</th><th>State</th><th>How it was checked</th></tr>
+<tr><td>Reader: courses, modules, lessons, every block type</td><td><span class="tag ok">built</span></td><td>Seen in the Chrome build; iOS simulator builds and launches</td></tr>
+<tr><td>Diagrams (boxes, arrows, lanes, step player)</td><td><span class="tag ok">built</span></td><td>Seen in Chrome, step 2 of 9 highlights correctly. Some edge labels touch box borders</td></tr>
+<tr><td>Progress, bookmarks, streak, reading settings</td><td><span class="tag ok">built</span></td><td>Widget test passes; bookmark, theme, spacing seen to survive a reload</td></tr>
+<tr><td>Practice: lesson quiz, flashcards, interview questions</td><td><span class="tag ok">built</span></td><td>Quiz scoring tested; flashcards seen in Chrome</td></tr>
+<tr><td>Search over 5,222 items</td><td><span class="tag ok">built</span></td><td>Engine tested; index loads in Chrome. Typing a query on screen not seen</td></tr>
+<tr><td>Restyled screens (hero headers, course colours, light/dark/sepia)</td><td><span class="tag ok">built</span></td><td>Seen in Chrome: Learn, course, lesson, Practice, Search, flashcards</td></tr>
+<tr><td>Account and progress sync</td><td><span class="tag warn">written, not run</span></td><td>Analyze clean; tests written; never run against the real server</td></tr>
+<tr><td>Profile tab</td><td><span class="tag todo">hidden on purpose</span></td><td>Code kept; add the tab back later</td></tr>
+<tr><td>Android</td><td><span class="tag warn">builds, not confirmed</span></td><td>APK installs; emulator froze before the app showed</td></tr>
+<tr><td>Downloads, notes and highlights, AI tutor, mock interview, mixed quiz, web pages in iframe</td><td><span class="tag todo">not built</span></td><td>Planned</td></tr>
+</table></div>
+<div class="note"><b>Honest limits.</b> The Chrome preview cannot type into Flutter text fields, and the iOS simulator could not be tapped through in this setup. Tests passed at 8/8 at the last run; the diagram, quiz-restyle and sync tests were written after that and have not been run.</div>
+
+<h2>2. Decisions</h2>
+<div class="grid">
+<div class="card"><b>Own design library</b><br><span class="mute">Not Lumen or Harmonix: they are private BigBasket packages with shop-specific parts, heavy dependencies and older SDK pins. <code>mastery_ui</code> copies Lumen's idea only.</span></div>
+<div class="card"><b>Riverpod</b><br><span class="mute">Not Bloc, which you already know. Notifiers replace the SwiftUI environment stores.</span></div>
+<div class="card"><b>go_router</b><br><span class="mute">Real URLs, so the web version has deep links such as <code>/#/course/swiftui/lesson/m13-5</code>.</span></div>
+<div class="card"><b>Reader first</b><br><span class="mute">Phases 0 to 2 before anything else, then practice, sync and the rest.</span></div>
+<div class="card"><b>Bundle id</b><br><span class="mute"><code>com.satya.MasteryAcademy</code> for Flutter. The Swift app keeps <code>com.dibya.MasteryAcademy</code>.</span></div>
+<div class="card"><b>Profile later</b><br><span class="mute">Hidden from navigation by request; sign-in and sync code stays in the repo.</span></div>
+</div>
+
+<h2>3. Architecture</h2>
+<pre>UI (features/*, mastery_ui)  →  Riverpod notifiers  →  repositories (core/data)  →  assets · shared_preferences · HTTP (dio)</pre>
+<div class="card"><table>
+<tr><th>Concern</th><th>Choice</th><th>Why</th></tr>
+<tr><td>Content</td><td>JSON copied from <code>content/build</code> into <code>assets/content</code>; one course loaded at a time</td><td>21 MB must not load at once on the web</td></tr>
+<tr><td>Models</td><td>Hand-written <code>fromJson</code>; sealed <code>Block</code> class; unknown block types become <code>UnknownBlock</code></td><td>Learn what codegen replaces before using it</td></tr>
+<tr><td>Progress</td><td><code>ProgressStore</code> notifier, one JSON string in shared_preferences (<code>progress.v1</code>)</td><td>Same code on iOS, Android and web</td></tr>
+<tr><td>Sync</td><td>Push records marked <code>dirty</code>, pull by cursor, newest <code>updatedAt</code> wins</td><td>Same rule as the SwiftUI app and the API</td></tr>
+<tr><td>HTTP</td><td><code>Dio</code>; one shared refresh when a token expires; tokens in secure storage</td><td>Port of the Swift <code>APIClient</code></td></tr>
+<tr><td>Navigation</td><td>Three tabs (<code>StatefulShellRoute</code>): bottom bar under 800 px, side rail above</td><td>Phone, tablet and web in one layout</td></tr>
+<tr><td>Search</td><td>In-memory index built from every course on first open</td><td>Port of the Swift engine; move to an isolate later</td></tr>
+</table></div>
+
+<h3>Folders</h3>
+<pre>flutter/
+  mastery_ui/            design library (path dependency)
+    lib/src/tokens/      foundations → semantics → theme (light, dark, sepia)
+    lib/src/theme/       MasteryTheme, MasteryReading
+    lib/src/components/  button, card, tag, progress ring, list row, rich text,
+                         callout, code block, table, hero, themed_component base
+  mastery_academy/
+    lib/app/             app, router, shell (tabs)
+    lib/core/            models, data (content, progress, preferences), networking,
+                         reading, search
+    lib/features/        learn, course, lesson (+blocks, diagram, quiz), practice,
+                         search, profile (hidden)
+    lib/shared/widgets/  course tint + tile
+    assets/content/      catalog.json + course-*.json (copies, never hand-edited)
+    docs/                PLAN.md, learning-path/*.md
+    test/                core + features tests</pre>
+
+<h2>4. The design library in three layers</h2>
+<ol>
+<li><b>Foundations</b>: raw palette, spacing, radius and font sizes. No meaning attached.</li>
+<li><b>Semantics</b>: names for purpose (<code>background</code>, <code>surface</code>, <code>textPrimary</code>, <code>accent</code>, <code>heroStart</code>). Components read only these.</li>
+<li><b>Theme</b>: light, dark and sepia each map the semantic names to palette values.</li>
+</ol>
+<p>Every component extends <code>MasteryThemedComponent</code>, which resolves the active tokens once and hands them to <code>buildThemed</code>. Adding a theme means adding one <code>MasterySemantics</code>; no component changes.</p>
+
+<h2>5. The phases, with what each teaches</h2>
+<div class="card"><table>
+<tr><th>Phase</th><th>Built</th><th>Flutter concepts</th></tr>
+<tr><td>0 Setup</td><td>Two packages, bundle id, builds for iOS, Android, web</td><td>Project layout, pub, path dependencies, three targets</td></tr>
+<tr><td>1 Beginner</td><td>Tokens, five components, Learn screen from <code>catalog.json</code></td><td>Widgets, layout, Material 3, <code>ListView</code>, assets, JSON, <code>InheritedWidget</code>, <code>CustomPaint</code></td></tr>
+<tr><td>2 Beginner</td><td>Course screen, lesson reader, all block types, routes</td><td>Sealed classes and pattern matching, <code>FutureProvider.family</code>, deep links, <code>ExpansionTile</code></td></tr>
+<tr><td>3 Intermediate</td><td>Progress, bookmarks, streak, reading settings</td><td><code>Notifier</code>, persistence, <code>ref.watch</code> vs <code>ref.read</code>, provider overrides in tests</td></tr>
+<tr><td>4 Intermediate</td><td>Tabs, quiz, flashcards, questions, search</td><td><code>StatefulShellRoute</code>, adaptive layout, local vs app state, pure Dart logic</td></tr>
+<tr><td>Diagrams</td><td>Nodes, edges, lanes, arrowheads, step player</td><td><code>CustomPainter</code>, path metrics, geometry kept out of widgets</td></tr>
+<tr><td>5 Advanced</td><td>API client, account store, sync, Profile</td><td>Dio, shared in-flight refresh, secure storage, fake <code>HttpClientAdapter</code>, app lifecycle</td></tr>
+<tr><td>6 to 7 Advanced</td><td>Not started: downloads, notes, AI tutor, PWA polish, CI</td><td>Platform views, service workers, golden tests, flavors, release</td></tr>
+</table></div>
+
+<h2>6. How to run it</h2>
+<pre># one time
+cd ~/Documents/MasteryAcademy/flutter/mastery_academy && flutter pub get
+
+# iOS simulator
+flutter build ios --simulator --debug
+xcrun simctl install booted build/ios/iphonesimulator/Runner.app
+xcrun simctl launch booted com.satya.MasteryAcademy
+
+# web
+flutter build web          # output in build/web, serve with any static server
+flutter run -d chrome
+
+# checks
+flutter analyze --no-pub   # both packages, currently clean</pre>
+<div class="note">After the content pipeline rebuilds, refresh the bundled copies: <code>cp ../../content/build/course-*.json ../../content/build/catalog.json assets/content/</code>. Never edit these files by hand; lesson and question ids are progress keys.</div>
+
+<h2>7. Rules the next person must keep</h2>
+<ul>
+<li>Never edit generated content or the bundled JSON; change the pipeline and re-copy.</li>
+<li>Never rename lesson or question ids.</li>
+<li>No BigBasket, Lumen or Harmonix code or packages.</li>
+<li>No secrets in the repo. The server address is set in the app, not hard-coded.</li>
+<li>Run tests only when Satyajit says so (a hook blocks them otherwise). Do not commit or push unasked.</li>
+<li>State what was and was not verified, every time.</li>
+</ul>
+
+<h2>8. Known gaps and what to do next</h2>
+<ol>
+<li><b>Run the tests</b> written since the last run: diagram geometry, sync, and the updated Learn screen test.</li>
+<li><b>Backend CORS.</b> The API has no CORS middleware, so sync from the web build will fail until <code>CORSMiddleware</code> is added in <code>backend/app/main.py</code>. Not changed; ask first.</li>
+<li><b>Real sync test</b> against a running backend. The Render free database expires around 18 Dec 2026.</li>
+<li><b>Android</b>: restart the emulator and confirm the app starts.</li>
+<li><b>Typing and tapping checks</b> on a real device or simulator: search query, quiz, mark complete.</li>
+<li><b>Build the rest</b>: notes and highlights, downloads, mock interview, AI tutor, mixed course quiz, iframe pages for interactive courses on the web, Profile tab back in.</li>
+<li><b>Polish</b>: diagram edge labels that touch box borders; syntax colours in code blocks; tests for <code>mastery_ui</code>.</li>
+</ol>
+
+<h2>9. Where to read more</h2>
+<ul>
+<li><code>flutter/mastery_academy/AI_HANDOFF.md</code>: state and next steps for an AI.</li>
+<li><code>flutter/mastery_academy/docs/PLAN.md</code>: the original plan and risks.</li>
+<li><code>flutter/mastery_academy/docs/learning-path/</code>: one note per phase with a concept list and an exercise.</li>
+<li><code>~/ai-handoff/topics/mastery-academy-app.md</code>: cross-tool topic; start with "Continue mastery-academy-app".</li>
+<li><code>~/Documents/MasteryAcademy/ARCHITECTURE.md</code> and <code>kb/00-core/04-content-schema.md</code>: the shared backend and content format.</li>
+</ul>
+<p class="mute" style="margin:40px 0">Written 9 Dec 2026. Update this page when a phase lands.</p>
+</div>

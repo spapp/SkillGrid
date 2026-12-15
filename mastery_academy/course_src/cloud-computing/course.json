@@ -1,0 +1,16 @@
+{
+  "id": "cloud-computing",
+  "title": "Cloud computing (AWS, GCP, Azure)",
+  "subtitle": "Regions, IAM, networking, core services and serverless on all three hyperscalers — exam and placement depth",
+  "icon": "server.rack",
+  "tint": "#00897B",
+  "group": "Cloud & product",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "Cloud platforms",
+  "idPrefix": "cc",
+  "questionIdPrefix": "cc",
+  "defaultCodeLang": "bash",
+  "after": "cloud-models",
+  "order": 14
+}

@@ -1,0 +1,14 @@
+{
+  "id": "flutter",
+  "title": "Flutter",
+  "subtitle": "Dart, widgets, state, navigation, networking, testing and release: beginner to advanced",
+  "icon": "bird",
+  "tint": "#0277BD",
+  "group": "Mobile",
+  "free": false,
+  "version": "gen1",
+  "questionTopic": "Flutter",
+  "idPrefix": "fl",
+  "questionIdPrefix": "f",
+  "defaultCodeLang": "dart"
+}

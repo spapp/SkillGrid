@@ -1,0 +1,14 @@
+{
+  "id": "c",
+  "title": "C Programming",
+  "subtitle": "From first printf to pointers, structs and files — school and engineering syllabus style",
+  "icon": "chevron.left.forwardslash.chevron.right",
+  "tint": "#00599C",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "C programming",
+  "idPrefix": "c",
+  "questionIdPrefix": "c",
+  "order": 2
+}

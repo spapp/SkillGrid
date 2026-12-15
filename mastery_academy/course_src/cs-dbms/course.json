@@ -1,0 +1,15 @@
+{
+  "id": "cs-dbms",
+  "title": "DBMS",
+  "subtitle": "Tables, SQL, keys, normalization and transactions — for semester exams and campus interviews",
+  "icon": "cylinder.split.1x2",
+  "tint": "#336791",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "DBMS",
+  "idPrefix": "db",
+  "questionIdPrefix": "db",
+  "defaultCodeLang": "sql",
+  "order": 9
+}

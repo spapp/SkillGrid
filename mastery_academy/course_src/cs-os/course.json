@@ -1,0 +1,15 @@
+{
+  "id": "cs-os",
+  "title": "Operating Systems",
+  "subtitle": "Processes, scheduling, memory, synchronization and files — semester papers and interview favourites",
+  "icon": "cpu",
+  "tint": "#5C6BC0",
+  "group": "Free for students",
+  "free": true,
+  "version": "gen1",
+  "questionTopic": "Operating Systems",
+  "idPrefix": "os",
+  "questionIdPrefix": "os",
+  "defaultCodeLang": "text",
+  "order": 10
+}
