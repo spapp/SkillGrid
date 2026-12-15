@@ -175,7 +175,9 @@ class PaywallScreen extends ConsumerWidget {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'Until then, every free course is fully open, and paid courses show their first ${FreeTier.freeLessonsPerCourse} lessons.',
+                                ReleaseConfig.allCoursesFree
+                                    ? 'Until then, every course is fully open and free.'
+                                    : 'Until then, every free course is fully open, and paid courses show their first ${FreeTier.freeLessonsPerCourse} lessons.',
                                 style: TextStyle(
                                   color: t.textSecondary,
                                   fontSize: 13,

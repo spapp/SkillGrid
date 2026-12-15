@@ -6,6 +6,7 @@ import 'package:mastery_ui/mastery_ui.dart';
 import '../../core/data/content_repository.dart';
 import '../../core/data/progress_store.dart';
 import '../../core/premium/premium.dart';
+import '../../core/product/release_config.dart';
 import '../../core/models/course.dart';
 
 /// Question on the front, answer on the back. Cards not known yet come first.
@@ -107,7 +108,7 @@ class _DeckState extends ConsumerState<_Deck> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Text('Deck finished', style: TextStyle(color: t.textPrimary, fontSize: 22, fontWeight: FontWeight.w700)),
                 const SizedBox(height: MasterySpace.md),
-                if (!ref.read(premiumProvider))
+                if (!ref.read(premiumProvider) && !ReleaseConfig.allCoursesFree)
                   Padding(
                     padding: const EdgeInsets.only(bottom: MasterySpace.md),
                     child: MasteryButton(label: 'Unlock all ${widget.course.questions.length} cards', icon: Icons.lock_open, onPressed: () => context.push('/premium')),

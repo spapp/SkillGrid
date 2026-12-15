@@ -58,6 +58,7 @@ final premiumProvider = NotifierProvider<PremiumStore, bool>(PremiumStore.new);
 /// True when [lessonIndex] (0-based, in course order) can be opened.
 bool lessonUnlocked({required bool premium, required bool courseFree, required int lessonIndex}) {
   if (premium || FreeTier.unlockAll) return true;
+  if (ReleaseConfig.allCoursesFree) return true;
   if (courseFree) {
     return ReleaseConfig.freeCatalogFullyUnlocked ||
         lessonIndex < FreeTier.freeLessonsPerCourse;
@@ -68,6 +69,7 @@ bool lessonUnlocked({required bool premium, required bool courseFree, required i
 /// True when flashcard / interview [cardIndex] (0-based) can be opened.
 bool cardUnlocked({required bool premium, required bool courseFree, required int cardIndex}) {
   if (premium || FreeTier.unlockAll) return true;
+  if (ReleaseConfig.allCoursesFree) return true;
   if (courseFree) {
     return ReleaseConfig.freeCatalogFullyUnlocked ||
         cardIndex < FreeTier.freeCardsPerCourse;

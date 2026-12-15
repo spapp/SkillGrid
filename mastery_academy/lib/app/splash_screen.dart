@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/data/app_flags.dart';
 import '../shared/widgets/skillgrid_splash_logo.dart';
 import 'app_info.dart';
 
 /// Same grid icon as native splash — one mark, text below (no rings / no duplicate logo).
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   static const holdAfterAnim = Duration(milliseconds: 280);
@@ -17,10 +19,10 @@ class SplashScreen extends StatefulWidget {
   static const brandColor = Color(0xFF3B4CCA);
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _motion = AnimationController(
     vsync: this,
@@ -46,7 +48,8 @@ class _SplashScreenState extends State<SplashScreen>
       await Future<void>.delayed(SplashScreen.holdAfterAnim);
     }
     if (!mounted) return;
-    context.go('/');
+    final seen = ref.read(appFlagsProvider).onboardingSeen;
+    context.go(seen ? '/' : '/welcome');
   }
 
   @override

@@ -42,6 +42,7 @@ class CourseSummary {
     required this.minutes,
     this.web,
     this.free = false,
+    this.icon = '',
   });
 
   final String id;
@@ -57,6 +58,9 @@ class CourseSummary {
   final int minutes;
   final String? web;
   final bool free;
+
+  /// SF Symbol name from the catalog; see `CourseIcon.iconData`.
+  final String icon;
 
   bool get isAvailable => status == 'available';
 
@@ -74,5 +78,6 @@ class CourseSummary {
         minutes: (j['minutes'] as num?)?.toInt() ?? 0,
         web: j['web'] as String?,
         free: j['free'] as bool? ?? false,
+        icon: (j['icon'] as String?) ?? '',
       );
 }

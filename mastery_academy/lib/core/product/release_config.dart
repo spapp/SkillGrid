@@ -7,6 +7,9 @@ abstract final class ReleaseConfig {
   /// v1+: every course flagged `free` in the catalog — all lessons and cards, no per-course cap.
   static bool get freeCatalogFullyUnlocked => version >= 1;
 
+  /// v1–v2: every course, free or paid, fully open. Paid gating returns with billing in v3.
+  static bool get allCoursesFree => version < 3;
+
   /// v3+: real store billing (RevenueCat / in_app_purchase). Before that the paywall says "coming soon".
   static bool get billingEnabled => version >= 3;
 

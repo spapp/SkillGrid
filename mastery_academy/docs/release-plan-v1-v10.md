@@ -13,7 +13,7 @@ Written 11 Dec 2026. Builds on `docs/launch-and-growth-plan.md` (budget rule: no
 | Practice | Flashcards and interview questions per course |
 | Search | Full-text search across all courses |
 | Progress | Lessons done, quiz results, bookmarks, daily streak, all stored on the phone |
-| Access | Free courses fully open; paid courses open first 3 lessons and 10 cards; paywall screen (no billing yet) |
+| Access | v1–v2: every course fully open (`ReleaseConfig.allCoursesFree`); from v3 paid courses open the first 3 lessons and 10 cards until Pro; paywall says Pro is coming soon (no billing yet) |
 | Brand | SkillGrid name, grid icon, native + Flutter splash |
 | Built, not for v1 | Email account + progress sync (FastAPI backend), server address setting on Profile |
 
