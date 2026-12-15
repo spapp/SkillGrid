@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mastery_ui/mastery_ui.dart';
 
 import '../../core/data/preferences.dart';
+import '../../core/data/annotation_store.dart';
 import '../../core/data/progress_store.dart';
 import '../../core/networking/account.dart';
 import '../../core/networking/api_client.dart';
@@ -68,7 +69,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         context: context,
         builder: (dialog) => AlertDialog(
           title: const Text('Reset all progress?'),
-          content: const Text('Completed lessons, quiz results, known cards, bookmarks and reading positions are removed from this device. This cannot be undone.'),
+          content: const Text('Completed lessons, quiz results, known cards, bookmarks, reading positions, highlights and notes are removed from this device. This cannot be undone.'),
           actions: [
             TextButton(onPressed: () => Navigator.pop(dialog, false), child: const Text('Cancel')),
             TextButton(
@@ -85,6 +86,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         await prefs.remove(key);
       }
       ref.read(progressProvider.notifier).resetAll();
+      ref.read(annotationProvider.notifier).resetAll();
     }
 
     return Scaffold(

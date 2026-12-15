@@ -5,6 +5,7 @@ import 'package:mastery_ui/mastery_ui.dart';
 
 import '../../core/data/content_repository.dart';
 import '../../core/data/level_filter.dart';
+import '../../core/data/annotation_store.dart';
 import '../../core/data/progress_store.dart';
 import '../../core/models/level.dart';
 import '../../core/premium/premium.dart';
@@ -53,6 +54,7 @@ class CourseScreen extends ConsumerWidget {
               ),
             ),
             SliverToBoxAdapter(child: _Bookmarks(course: c)),
+            SliverToBoxAdapter(child: _NotesLink(course: c)),
             if (modules.isEmpty)
               SliverToBoxAdapter(
                 child: Padding(
@@ -169,6 +171,29 @@ class _Bookmarks extends ConsumerWidget {
           ]),
         ),
       ]),
+    );
+  }
+}
+
+class _NotesLink extends ConsumerWidget {
+  const _NotesLink({required this.course});
+
+  final Course course;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = MasteryTheme.of(context);
+    final count = ref.watch(annotationProvider).countFor(course.id);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(MasterySpace.lg, MasterySpace.lg, MasterySpace.lg, 0),
+      child: MasteryCard(
+        child: MasteryListRow(
+          title: 'Notes and highlights',
+          leading: Icon(Icons.sticky_note_2_outlined, size: 20, color: t.accent),
+          trailing: count > 0 ? MasteryTag(label: '$count', color: t.accent) : null,
+          onTap: () => context.push('/course/${course.id}/notes'),
+        ),
+      ),
     );
   }
 }

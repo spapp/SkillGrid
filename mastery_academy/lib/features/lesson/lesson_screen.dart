@@ -12,7 +12,7 @@ import '../../shared/widgets/course_tint.dart';
 import '../../core/data/progress_store.dart';
 import '../../core/premium/premium.dart';
 import '../../core/reading/reading_settings.dart';
-import 'blocks/block_view.dart';
+import 'annotated_block.dart';
 import 'quiz_view.dart';
 import 'reading_settings_sheet.dart';
 
@@ -169,6 +169,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                 onPressed: () => store.toggleBookmark(courseId, lessonId),
               ),
               IconButton(
+                tooltip: 'Notes and highlights',
+                icon: const Icon(Icons.sticky_note_2_outlined),
+                onPressed: () => context.push('/course/$courseId/notes'),
+              ),
+              IconButton(
                 tooltip: 'Reading settings',
                 icon: const Icon(Icons.text_fields),
                 onPressed: () => showReadingSettings(context),
@@ -191,7 +196,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                         Padding(
                           key: lesson.blocks[i] is HeadingBlock ? _headingKeys.putIfAbsent(i, GlobalKey.new) : null,
                           padding: const EdgeInsets.only(top: MasterySpace.md),
-                          child: BlockView(lesson.blocks[i]),
+                          child: AnnotatedBlock(courseId: courseId, lessonId: lessonId, index: i, block: lesson.blocks[i]),
                         ),
                       if (lesson.quiz.isNotEmpty) ...[
                         const SizedBox(height: MasterySpace.xl),

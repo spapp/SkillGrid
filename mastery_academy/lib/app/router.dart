@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../features/course/course_screen.dart';
 import '../features/learn/learn_screen.dart';
 import '../features/lesson/lesson_screen.dart';
+import '../features/notes/notes_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/practice/flashcards_screen.dart';
 import '../features/premium/paywall_screen.dart';
@@ -55,6 +56,7 @@ final router = GoRouter(
     GoRoute(path: '/premium', pageBuilder: (_, s) => _fade(s, const PaywallScreen())),
     GoRoute(path: '/course/:id', pageBuilder: (_, s) => _fade(s, CourseScreen(courseId: s.pathParameters['id']!))),
     GoRoute(path: '/course/:id/questions', pageBuilder: (_, s) => _fade(s, QuestionsScreen(courseId: s.pathParameters['id']!))),
+    GoRoute(path: '/course/:id/notes', pageBuilder: (_, s) => _fade(s, NotesScreen(courseId: s.pathParameters['id']!))),
     GoRoute(path: '/course/:id/quiz', pageBuilder: (_, s) => _fade(s, QuickQuizScreen(courseId: s.pathParameters['id']!))),
     GoRoute(path: '/course/:id/flashcards', pageBuilder: (_, s) => _fade(s, FlashcardsScreen(courseId: s.pathParameters['id']!))),
     GoRoute(
