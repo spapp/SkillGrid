@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mastery_ui/mastery_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/data/content_repository.dart';
 import '../../core/data/level_filter.dart';
@@ -54,6 +55,7 @@ class CourseScreen extends ConsumerWidget {
               ),
             ),
             SliverToBoxAdapter(child: _Bookmarks(course: c)),
+            SliverToBoxAdapter(child: _OriginalPageLink(summary: summary)),
             SliverToBoxAdapter(child: _NotesLink(course: c)),
             if (modules.isEmpty)
               SliverToBoxAdapter(
@@ -192,6 +194,43 @@ class _NotesLink extends ConsumerWidget {
           leading: Icon(Icons.sticky_note_2_outlined, size: 20, color: t.accent),
           trailing: count > 0 ? MasteryTag(label: '$count', color: t.accent) : null,
           onTap: () => context.push('/course/${course.id}/notes'),
+        ),
+      ),
+    );
+  }
+}
+
+/// iOS shows "Open the original course page" only when the course has no in-app
+/// playground (`web`). Mirrors CourseView.swift gating.
+class _OriginalPageLink extends StatelessWidget {
+  const _OriginalPageLink({required this.summary});
+
+  final CourseSummary? summary;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = summary;
+    final url = s?.artifactURL;
+    if (s == null || s.web != null || url == null || url.isEmpty) return const SizedBox.shrink();
+    final t = MasteryTheme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(MasterySpace.lg, MasterySpace.lg, MasterySpace.lg, 0),
+      child: MasteryCard(
+        child: MasteryListRow(
+          title: 'Open the original course page',
+          leading: Icon(Icons.open_in_new, size: 20, color: t.accent),
+          onTap: () async {
+            try {
+              final ok = await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+              if (!ok && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open the page')));
+              }
+            } catch (_) {
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open the page')));
+              }
+            }
+          },
         ),
       ),
     );

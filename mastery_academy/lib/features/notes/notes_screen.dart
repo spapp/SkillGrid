@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mastery_ui/mastery_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../core/data/annotation_store.dart';
 import '../../core/data/content_repository.dart';
@@ -23,7 +24,22 @@ class NotesScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Notes and highlights', style: TextStyle(fontWeight: FontWeight.w800)),
         actions: [
-          if (items.isNotEmpty && course.hasValue)
+          if (items.isNotEmpty && course.hasValue) ...[
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: 'Share as Markdown',
+                icon: const Icon(Icons.ios_share),
+                onPressed: () {
+                  // sharePositionOrigin anchors the share sheet's popover on iPad.
+                  final box = context.findRenderObject() as RenderBox?;
+                  SharePlus.instance.share(ShareParams(
+                    text: annotations.markdown(course.value!),
+                    subject: 'Notes — ${course.value!.title}',
+                    sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+                  ));
+                },
+              ),
+            ),
             IconButton(
               tooltip: 'Copy as Markdown',
               icon: const Icon(Icons.copy_all),
@@ -32,6 +48,7 @@ class NotesScreen extends ConsumerWidget {
                 ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied as Markdown')));
               },
             ),
+          ],
         ],
       ),
       body: course.when(

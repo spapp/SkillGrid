@@ -41,6 +41,7 @@ class CourseSummary {
     required this.quizCount,
     required this.minutes,
     this.web,
+    this.artifactURL,
     this.free = false,
     this.icon = '',
   });
@@ -57,6 +58,9 @@ class CourseSummary {
   final int quizCount;
   final int minutes;
   final String? web;
+
+  /// External "original course page" link (claude.ai artifact); iOS opens it when [web] is null.
+  final String? artifactURL;
   final bool free;
 
   /// SF Symbol name from the catalog; see `CourseIcon.iconData`.
@@ -77,6 +81,7 @@ class CourseSummary {
         quizCount: (j['quizCount'] as num?)?.toInt() ?? 0,
         minutes: (j['minutes'] as num?)?.toInt() ?? 0,
         web: j['web'] as String?,
+        artifactURL: j['artifactURL'] as String?,
         free: j['free'] as bool? ?? false,
         icon: (j['icon'] as String?) ?? '',
       );
