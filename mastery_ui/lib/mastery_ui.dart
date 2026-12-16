@@ -6,6 +6,7 @@ export 'src/components/button/mastery_button.dart';
 export 'src/components/callout/mastery_callout.dart';
 export 'src/components/card/mastery_card.dart';
 export 'src/components/chip_tag/mastery_tag.dart';
+export 'src/components/code_block/code_highlighter.dart';
 export 'src/components/code_block/mastery_code_block.dart';
 export 'src/components/hero/mastery_hero.dart';
 export 'src/components/list_row/mastery_list_row.dart';

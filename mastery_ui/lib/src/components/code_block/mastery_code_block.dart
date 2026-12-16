@@ -4,8 +4,9 @@ import 'package:flutter/services.dart';
 import '../../tokens/foundations/scale.dart';
 import '../../tokens/semantics/semantics.dart';
 import '../themed_component.dart';
+import 'code_highlighter.dart';
 
-/// Monospace code with horizontal scroll and a copy button. Syntax colours come in a later phase.
+/// Monospace code with syntax colours, horizontal scroll and a copy button.
 class MasteryCodeBlock extends MasteryThemedComponent {
   const MasteryCodeBlock({super.key, required this.code, this.language = '', this.caption});
 
@@ -48,13 +49,14 @@ class MasteryCodeBlock extends MasteryThemedComponent {
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.fromLTRB(MasterySpace.md, 0, MasterySpace.md, MasterySpace.md),
-                child: Text(code,
-                    style: TextStyle(
+                child: Text.rich(CodeHighlighter.span(code, language,
+                    dark: t.isDark,
+                    base: TextStyle(
                         color: t.textPrimary,
                         fontFamily: 'Menlo',
                         fontFamilyFallback: const ['monospace'],
                         fontSize: 13,
-                        height: 1.45)),
+                        height: 1.45))),
               ),
             ],
           ),
