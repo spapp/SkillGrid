@@ -7,6 +7,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/data/annotation_store.dart';
 import '../../core/data/content_repository.dart';
+import '../../shared/widgets/motion.dart';
 import '../../core/models/course.dart';
 
 /// Every highlight and note in one course, newest first. Mirrors iOS NotesView.
@@ -22,7 +23,10 @@ class NotesScreen extends ConsumerWidget {
     final items = annotations.forCourse(courseId);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notes and highlights', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text(
+          'Notes and highlights',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
         actions: [
           if (items.isNotEmpty && course.hasValue) ...[
             Builder(
@@ -32,11 +36,15 @@ class NotesScreen extends ConsumerWidget {
                 onPressed: () {
                   // sharePositionOrigin anchors the share sheet's popover on iPad.
                   final box = context.findRenderObject() as RenderBox?;
-                  SharePlus.instance.share(ShareParams(
-                    text: annotations.markdown(course.value!),
-                    subject: 'Notes — ${course.value!.title}',
-                    sharePositionOrigin: box == null ? null : box.localToGlobal(Offset.zero) & box.size,
-                  ));
+                  SharePlus.instance.share(
+                    ShareParams(
+                      text: annotations.markdown(course.value!),
+                      subject: 'Notes — ${course.value!.title}',
+                      sharePositionOrigin: box == null
+                          ? null
+                          : box.localToGlobal(Offset.zero) & box.size,
+                    ),
+                  );
                 },
               ),
             ),
@@ -44,8 +52,12 @@ class NotesScreen extends ConsumerWidget {
               tooltip: 'Copy as Markdown',
               icon: const Icon(Icons.copy_all),
               onPressed: () {
-                Clipboard.setData(ClipboardData(text: annotations.markdown(course.value!)));
-                ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied as Markdown')));
+                Clipboard.setData(
+                  ClipboardData(text: annotations.markdown(course.value!)),
+                );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Copied as Markdown')),
+                );
               },
             ),
           ],
@@ -54,7 +66,8 @@ class NotesScreen extends ConsumerWidget {
       body: course.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
-        data: (c) => items.isEmpty ? const _Empty() : _List(course: c, items: items),
+        data: (c) =>
+            items.isEmpty ? const _Empty() : _List(course: c, items: items),
       ),
     );
   }
@@ -76,45 +89,87 @@ class _List extends ConsumerWidget {
       separatorBuilder: (_, _) => const SizedBox(height: MasterySpace.md),
       itemBuilder: (_, i) {
         final a = items[i];
-        return Dismissible(
-          key: ValueKey(a.key),
-          direction: DismissDirection.endToStart,
-          background: Container(
-            alignment: Alignment.centerRight,
-            padding: const EdgeInsets.only(right: MasterySpace.xl),
-            decoration: BoxDecoration(color: t.danger, borderRadius: BorderRadius.circular(MasteryRadius.md)),
-            child: const Icon(Icons.delete_outline, color: Colors.white),
-          ),
-          onDismissed: (_) => ref.read(annotationProvider.notifier).remove(a),
-          child: MasteryCard(
-            onTap: () => context.push('/course/${course.id}/lesson/${a.lessonId}'),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(titles[a.lessonId] ?? a.lessonId, style: TextStyle(color: t.textSecondary, fontSize: 12, fontWeight: FontWeight.w600)),
-              const SizedBox(height: MasterySpace.sm),
-              IntrinsicHeight(
-                child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Container(
-                    width: 3,
-                    decoration: BoxDecoration(
-                      color: a.highlighted ? Colors.yellow.shade600 : t.border,
-                      borderRadius: BorderRadius.circular(2),
+        return Entrance(
+          index: i,
+          child: Dismissible(
+            key: ValueKey(a.key),
+            direction: DismissDirection.endToStart,
+            background: Container(
+              alignment: Alignment.centerRight,
+              padding: const EdgeInsets.only(right: MasterySpace.xl),
+              decoration: BoxDecoration(
+                color: t.danger,
+                borderRadius: BorderRadius.circular(MasteryRadius.md),
+              ),
+              child: const Icon(Icons.delete_outline, color: Colors.white),
+            ),
+            onDismissed: (_) => ref.read(annotationProvider.notifier).remove(a),
+            child: MasteryCard(
+              onTap: () =>
+                  context.push('/course/${course.id}/lesson/${a.lessonId}'),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    titles[a.lessonId] ?? a.lessonId,
+                    style: TextStyle(
+                      color: t.textSecondary,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(width: MasterySpace.sm),
-                  Expanded(
-                    child: Text(a.excerpt, maxLines: 4, overflow: TextOverflow.ellipsis, style: TextStyle(color: t.textPrimary)),
+                  const SizedBox(height: MasterySpace.sm),
+                  IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Container(
+                          width: 3,
+                          decoration: BoxDecoration(
+                            color: a.highlighted
+                                ? Colors.yellow.shade600
+                                : t.border,
+                            borderRadius: BorderRadius.circular(2),
+                          ),
+                        ),
+                        const SizedBox(width: MasterySpace.sm),
+                        Expanded(
+                          child: Text(
+                            a.excerpt,
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: t.textPrimary),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ]),
+                  if (a.note.isNotEmpty) ...[
+                    const SizedBox(height: MasterySpace.sm),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Icon(
+                          Icons.sticky_note_2_outlined,
+                          size: 16,
+                          color: t.accent,
+                        ),
+                        const SizedBox(width: MasterySpace.xs),
+                        Expanded(
+                          child: Text(
+                            a.note,
+                            style: TextStyle(
+                              color: t.textPrimary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
               ),
-              if (a.note.isNotEmpty) ...[
-                const SizedBox(height: MasterySpace.sm),
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Icon(Icons.sticky_note_2_outlined, size: 16, color: t.accent),
-                  const SizedBox(width: MasterySpace.xs),
-                  Expanded(child: Text(a.note, style: TextStyle(color: t.textPrimary, fontWeight: FontWeight.w600))),
-                ]),
-              ],
-            ]),
+            ),
           ),
         );
       },
@@ -131,17 +186,28 @@ class _Empty extends StatelessWidget {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(MasterySpace.xxl),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.sticky_note_2_outlined, size: 48, color: t.textSecondary),
-          const SizedBox(height: MasterySpace.md),
-          MasteryRichText('No notes yet', size: MasteryFontSize.title, bold: true),
-          const SizedBox(height: MasterySpace.sm),
-          Text(
-            'Touch and hold a paragraph in a lesson to highlight it or add a note.',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: t.textSecondary),
-          ),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.sticky_note_2_outlined,
+              size: 48,
+              color: t.textSecondary,
+            ),
+            const SizedBox(height: MasterySpace.md),
+            MasteryRichText(
+              'No notes yet',
+              size: MasteryFontSize.title,
+              bold: true,
+            ),
+            const SizedBox(height: MasterySpace.sm),
+            Text(
+              'Touch and hold a paragraph in a lesson to highlight it or add a note.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: t.textSecondary),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -7,20 +7,28 @@ import '../themed_component.dart';
 
 /// Circular progress, `value` from 0 to 1, optional child in the middle.
 class MasteryProgressRing extends MasteryThemedComponent {
-  const MasteryProgressRing({super.key, required this.value, this.size = 48, this.strokeWidth = 5, this.child});
+  const MasteryProgressRing({super.key, required this.value, this.size = 48, this.strokeWidth = 5, this.child, this.animate = true});
 
   final double value;
   final double size;
   final double strokeWidth;
   final Widget? child;
 
+  /// Fill the arc from 0 to [value] on build. Honours reduce-motion.
+  final bool animate;
+
   @override
   Widget buildThemed(BuildContext context, MasterySemantics t) {
+    final target = value.clamp(0, 1).toDouble();
+    final duration = (animate && !MediaQuery.disableAnimationsOf(context)) ? const Duration(milliseconds: 900) : Duration.zero;
     return SizedBox(
       width: size,
       height: size,
-      child: CustomPaint(
-        painter: _RingPainter(value.clamp(0, 1).toDouble(), strokeWidth, t.border, t.accent),
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: target),
+        duration: duration,
+        curve: Curves.easeOutCubic,
+        builder: (_, v, child) => CustomPaint(painter: _RingPainter(v, strokeWidth, t.border, t.accent), child: child),
         child: Center(child: child),
       ),
     );
