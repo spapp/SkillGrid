@@ -20,6 +20,17 @@ APP = os.path.dirname(HERE)
 SRC_ROOT = os.path.join(APP, 'course_src')
 OUT = os.path.join(APP, 'assets', 'content')
 
+# Published SkillGrid course artifacts on claude.ai (public). The 12 free-track
+# courses share one page (artifact 1); the two cloud courses have their own.
+_FREE_ARTIFACT = 'https://claude.ai/artifact/EmiC4xuc6FHeko2x17oaNy'
+ARTIFACT_URLS = {
+    'basics': _FREE_ARTIFACT, 'c': _FREE_ARTIFACT, 'html': _FREE_ARTIFACT, 'css': _FREE_ARTIFACT,
+    'cpp': _FREE_ARTIFACT, 'bootstrap': _FREE_ARTIFACT, 'php': _FREE_ARTIFACT, 'dotnet': _FREE_ARTIFACT,
+    'cs-dbms': _FREE_ARTIFACT, 'cs-os': _FREE_ARTIFACT, 'cs-networks': _FREE_ARTIFACT, 'cs-oop': _FREE_ARTIFACT,
+    'cloud-models': 'https://claude.ai/artifact/ShASM4JfnPEf3on98tq17o',
+    'cloud-computing': 'https://claude.ai/artifact/1XhsEvnKVEie2c7MwCWCci',
+}
+
 
 def parse_front(text):
     m = re.match(r'^---\n(.*?)\n---\n(.*)$', text, re.S)
@@ -220,7 +231,7 @@ def build_one(course_id):
             'tint': meta.get('tint', '#3B4CCA'),
             'group': meta.get('group', 'Other'),
             'status': 'available',
-            'artifactURL': None,
+            'artifactURL': ARTIFACT_URLS.get(meta['id']),
             'note': None,
             'version': meta.get('version', 'gen1'),
             'web': None,
@@ -240,6 +251,7 @@ def build_one(course_id):
             entry['tint'] = meta['tint']
         if meta.get('group'):
             entry['group'] = meta['group']
+        entry['artifactURL'] = ARTIFACT_URLS.get(meta['id'], entry.get('artifactURL'))
     rank = free_order()
     cat['courses'].sort(key=lambda c: (0, rank.get(c['id'], 999)) if c.get('free') else (1, 0))
     place_after(cat['courses'])
